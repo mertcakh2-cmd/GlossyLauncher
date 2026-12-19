@@ -47,7 +47,7 @@ public final class GlossyLook implements Application.ActivityLifecycleCallbacks 
             ImageView iv = new ImageView(a);
             iv.setTag(TAG_BG);
             iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            Drawable d = ImageDecoder.decodeDrawable(ImageDecoder.createSource(a.getAssets(), "glossy_bg.gif"));
+            Drawable d = ImageDecoder.decodeDrawable(ImageDecoder.createSource(a.getAssets(), "glossy_bg.gif"), (dec, info, src) -> { if (info.getSize().getWidth() > 720) dec.setTargetSampleSize(2); });
             iv.setImageDrawable(d);
             if (d instanceof AnimatedImageDrawable) {
                 AnimatedImageDrawable ad = (AnimatedImageDrawable) d;

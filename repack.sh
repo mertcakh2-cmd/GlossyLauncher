@@ -54,6 +54,7 @@ cp "$ROOT/assets/glossy_bg.gif" dec/assets/glossy_bg.gif
 cp "$ROOT/assets/icon.png" dec/assets/glossy_icon.png
 
 find "$RES" -name strings.xml -path '*values*' -exec sed -i -E 's#(<string name="app_(short_)?name"[^>]*>)[^<]*(</string>)#\1Glossy Launcher\3#' {} +
+find "$RES" -name '*.xml' -path '*values*' -exec perl -pi "$ROOT/brand.pl" {} +
 
 sed -i "s#</application>#    <provider android:name=\"com.glossy.launcher.GlossyInit\" android:authorities=\"$PKG.glossyinit\" android:exported=\"false\" />\n</application>#" "$MAN"
 grep -q GlossyInit "$MAN"

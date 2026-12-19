@@ -252,7 +252,7 @@ final class GlossyUi {
         iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
         iv.setBackgroundColor(0xFF0B1A2B);
         try {
-            Drawable d = ImageDecoder.decodeDrawable(ImageDecoder.createSource(act.getAssets(), "glossy_bg.gif"));
+            Drawable d = ImageDecoder.decodeDrawable(ImageDecoder.createSource(act.getAssets(), "glossy_bg.gif"), (dec, info, src) -> { if (info.getSize().getWidth() > 720) dec.setTargetSampleSize(2); });
             iv.setImageDrawable(d);
             if (d instanceof AnimatedImageDrawable) {
                 AnimatedImageDrawable ad = (AnimatedImageDrawable) d;
